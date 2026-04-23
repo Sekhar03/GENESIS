@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang='en'>
+<head>
+  <meta charset='UTF-8' />
+  <meta name='viewport' content='width=device-width, initial-scale=1.0' />
+  <title>GENESIS — Project Dashboard</title>
+  <meta name="author" content="Sekhar">
+  <link rel='stylesheet' href='styles.css' />
+</head>
+<body>
+  <header class='header'>
+    <div style="display: flex; flex-direction: column;">
+        <h1>GENESIS</h1>
+        <span style="font-size: 0.7rem; letter-spacing: 0.3em; opacity: 0.5; font-weight: 800; margin-top: -0.5rem;">MASTER ARCHITECT: SEKHAR</span>
+    </div>
+    <button id='themeToggle' aria-label='Toggle theme'>Toggle Theme</button>
+  </header>
+
+  <main class='container'>
+    <section class='card'>
+      <h2>Milestone Progress</h2>
+      <p>Track delivery progress for this project.</p>
+      <div class='progress'>
+        <div id='progressBar' style="position: relative; overflow: hidden;">
+            <div class="sweep"></div>
+        </div>
+      </div>
+      <style>
+        .progress { height: 12px; background: rgba(0,0,0,0.1); border-radius: 6px; overflow: hidden; margin: 1.5rem 0; }
+        #progressBar { height: 100%; background: linear-gradient(90deg, #3b82f6, #2563eb); width: 35%; transition: width 0.5s cubic-bezier(0.4, 0, 0.2, 1); }
+        .sweep { 
+            position: absolute; top: 0; left: 0; width: 50%; height: 100%; 
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent);
+            animation: sweep 2s infinite;
+        }
+        @keyframes sweep { 0% { transform: translateX(-200%); } 100% { transform: translateX(200%); } }
+      </style>
+      <p><span id='progressLabel'>35</span>% complete</p>
+    </section>
+
+    <section class='card'>
+      <h2>Action Items</h2>
+      <form id='taskForm'>
+        <input id='taskInput' type='text' placeholder='Add a task...' required />
+        <button type='submit'>Add</button>
+      </form>
+      <ul id='taskList'></ul>
+    </section>
+
+    <section class='card'>
+      <h2>Project Notes</h2>
+      <textarea id='notes' rows='6' placeholder='Capture key decisions and updates...'></textarea>
+    </section>
+  </main>
+
+  <script src='app.js'></script>
+</body>
+</html>
